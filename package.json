@@ -1,0 +1,24 @@
+{
+  "name": "ts-snippet-utils",
+  "version": "0.1.0",
+  "description": "Lightweight TypeScript utility snippets for common front-end tasks.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc"
+  },
+  "keywords": [
+    "typescript",
+    "utils",
+    "snippets",
+    "frontend"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}

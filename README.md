@@ -1,1 +1,69 @@
 # ts-snippet-utils
+
+一个轻量级、零依赖的 TypeScript 前端工具函数集合，收录日常开发中高频复用的小段逻辑，类型定义完整，可直接在 Node 与浏览器环境使用。
+
+## 特性
+
+- 零运行时依赖
+- 严格 TypeScript 类型标注
+- 每个函数独立导出，按需引入
+- 附带可读的注释与使用示例
+
+## 安装
+
+```bash
+npm install ts-snippet-utils
+```
+
+## 使用
+
+```ts
+import { sleep, clamp, debounce, formatBytes, deepClone, uniqBy } from 'ts-snippet-utils'
+
+// 延迟 300ms
+await sleep(300)
+
+// 限制数值区间
+clamp(12, 0, 10) // => 10
+
+// 输入防抖
+const onSearch = debounce((q: string) => console.log(q), 300)
+
+// 格式化文件大小
+formatBytes(2048) // => '2.0 KB'
+
+// 深拷贝
+const copied = deepClone({ a: { b: 1 } })
+
+// 按字段去重
+uniqBy([{ id: 1 }, { id: 2 }, { id: 1 }], (item) => item.id)
+```
+
+## API
+
+| 函数 | 说明 |
+| --- | --- |
+| `sleep(ms)` | 返回一个在指定毫秒后完成的 Promise |
+| `clamp(value, min, max)` | 将数值限制在 `[min, max]` 区间内 |
+| `debounce(fn, wait)` | 防抖函数，附带 `cancel()` 方法 |
+| `formatBytes(bytes, precision?)` | 字节数格式化为可读容量字符串 |
+| `deepClone(value)` | 深拷贝可序列化数据 |
+| `uniqBy(array, keyFn)` | 按取值函数生成的键对数组去重 |
+
+## 本地开发
+
+```bash
+# 安装依赖
+npm install
+
+# 编译 TypeScript 到 dist/
+npm run build
+```
+
+## License
+
+[MIT](./LICENSE)
+
+## Maintainer
+
+- [@Svan1234](https://github.com/Svan1234)
