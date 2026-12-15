@@ -18,7 +18,7 @@ npm install ts-snippet-utils
 ## 使用
 
 ```ts
-import { sleep, clamp, debounce, formatBytes, deepClone, uniqBy } from 'ts-snippet-utils'
+import { sleep, clamp, debounce, throttle, formatBytes, deepClone, uniqBy } from 'ts-snippet-utils'
 
 // 延迟 300ms
 await sleep(300)
@@ -28,6 +28,9 @@ clamp(12, 0, 10) // => 10
 
 // 输入防抖
 const onSearch = debounce((q: string) => console.log(q), 300)
+
+// 滚动节流
+const onScroll = throttle(() => console.log('scroll'), 200)
 
 // 格式化文件大小
 formatBytes(2048) // => '2.0 KB'
@@ -46,6 +49,7 @@ uniqBy([{ id: 1 }, { id: 2 }, { id: 1 }], (item) => item.id)
 | `sleep(ms)` | 返回一个在指定毫秒后完成的 Promise |
 | `clamp(value, min, max)` | 将数值限制在 `[min, max]` 区间内 |
 | `debounce(fn, wait)` | 防抖函数，附带 `cancel()` 方法 |
+| `throttle(fn, wait)` | 节流函数，附带 `cancel()` 与 `flush()` 方法 |
 | `formatBytes(bytes, precision?)` | 字节数格式化为可读容量字符串 |
 | `deepClone(value)` | 深拷贝可序列化数据 |
 | `uniqBy(array, keyFn)` | 按取值函数生成的键对数组去重 |
