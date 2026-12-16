@@ -18,7 +18,7 @@ npm install ts-snippet-utils
 ## 使用
 
 ```ts
-import { sleep, clamp, debounce, throttle, formatBytes, deepClone, uniqBy } from 'ts-snippet-utils'
+import { sleep, clamp, debounce, throttle, formatBytes, deepClone, uniqBy, chunk } from 'ts-snippet-utils'
 
 // 延迟 300ms
 await sleep(300)
@@ -40,6 +40,9 @@ const copied = deepClone({ a: { b: 1 } })
 
 // 按字段去重
 uniqBy([{ id: 1 }, { id: 2 }, { id: 1 }], (item) => item.id)
+
+// 数组分块
+chunk([1, 2, 3, 4, 5], 2) // => [[1, 2], [3, 4], [5]]
 ```
 
 ## API
@@ -53,6 +56,7 @@ uniqBy([{ id: 1 }, { id: 2 }, { id: 1 }], (item) => item.id)
 | `formatBytes(bytes, precision?)` | 字节数格式化为可读容量字符串 |
 | `deepClone(value)` | 深拷贝可序列化数据 |
 | `uniqBy(array, keyFn)` | 按取值函数生成的键对数组去重 |
+| `chunk(array, size)` | 将数组按指定大小拆分为若干块 |
 
 ## 本地开发
 
