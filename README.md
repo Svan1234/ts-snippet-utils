@@ -18,7 +18,7 @@ npm install ts-snippet-utils
 ## 使用
 
 ```ts
-import { sleep, clamp, debounce, throttle, formatBytes, deepClone, uniqBy, chunk, groupBy } from 'ts-snippet-utils'
+import { sleep, clamp, debounce, throttle, formatBytes, deepClone, uniqBy, chunk, groupBy, omit } from 'ts-snippet-utils'
 
 // 延迟 300ms
 await sleep(300)
@@ -47,6 +47,9 @@ chunk([1, 2, 3, 4, 5], 2) // => [[1, 2], [3, 4], [5]]
 // 按键分组
 groupBy(['apple', 'banana', 'avocado'], (item) => item[0])
 // => { a: ['apple', 'avocado'], b: ['banana'] }
+
+// 剔除指定键
+omit({ a: 1, b: 2, c: 3 }, ['a', 'c']) // => { b: 2 }
 ```
 
 ## API
@@ -62,6 +65,7 @@ groupBy(['apple', 'banana', 'avocado'], (item) => item[0])
 | `uniqBy(array, keyFn)` | 按取值函数生成的键对数组去重 |
 | `chunk(array, size)` | 将数组按指定大小拆分为若干块 |
 | `groupBy(array, keyFn)` | 按取值函数生成的键对数组分组 |
+| `omit(object, keys)` | 剔除对象中指定的键，返回剩余属性的新对象 |
 
 ## 本地开发
 
