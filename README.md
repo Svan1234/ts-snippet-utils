@@ -18,7 +18,7 @@ npm install ts-snippet-utils
 ## 使用
 
 ```ts
-import { sleep, clamp, debounce, throttle, formatBytes, deepClone, uniqBy, chunk, groupBy, omit, pick, camelCase } from 'ts-snippet-utils'
+import { sleep, clamp, debounce, throttle, formatBytes, deepClone, uniqBy, chunk, groupBy, omit, pick, camelCase, kebabCase } from 'ts-snippet-utils'
 
 // 延迟 300ms
 await sleep(300)
@@ -56,6 +56,9 @@ pick({ a: 1, b: 2, c: 3 }, ['a', 'c']) // => { a: 1, c: 3 }
 
 // 转驼峰命名
 camelCase('hello world') // => 'helloWorld'
+
+// 转短横线命名
+kebabCase('fooBarBaz') // => 'foo-bar-baz'
 ```
 
 ## API
@@ -74,6 +77,7 @@ camelCase('hello world') // => 'helloWorld'
 | `omit(object, keys)` | 剔除对象中指定的键，返回剩余属性的新对象 |
 | `pick(object, keys)` | 保留对象中指定的键，返回新对象 |
 | `camelCase(input)` | 将字符串转换为 camelCase 驼峰命名 |
+| `kebabCase(input)` | 将字符串转换为 kebab-case 短横线命名 |
 
 ## 本地开发
 
