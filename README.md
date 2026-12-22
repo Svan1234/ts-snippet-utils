@@ -18,7 +18,7 @@ npm install ts-snippet-utils
 ## 使用
 
 ```ts
-import { sleep, clamp, debounce, throttle, formatBytes, deepClone, uniqBy, chunk, groupBy, omit, pick, camelCase, kebabCase } from 'ts-snippet-utils'
+import { sleep, clamp, debounce, throttle, formatBytes, deepClone, uniqBy, chunk, groupBy, omit, pick, camelCase, kebabCase, isPlainObject } from 'ts-snippet-utils'
 
 // 延迟 300ms
 await sleep(300)
@@ -59,6 +59,9 @@ camelCase('hello world') // => 'helloWorld'
 
 // 转短横线命名
 kebabCase('fooBarBaz') // => 'foo-bar-baz'
+
+// 判断是否为纯对象
+isPlainObject({ a: 1 }) // => true
 ```
 
 ## API
@@ -78,6 +81,7 @@ kebabCase('fooBarBaz') // => 'foo-bar-baz'
 | `pick(object, keys)` | 保留对象中指定的键，返回新对象 |
 | `camelCase(input)` | 将字符串转换为 camelCase 驼峰命名 |
 | `kebabCase(input)` | 将字符串转换为 kebab-case 短横线命名 |
+| `isPlainObject(value)` | 判断值是否为纯普通对象（排除数组、内置类型等） |
 
 ## 本地开发
 
