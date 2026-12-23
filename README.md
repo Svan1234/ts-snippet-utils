@@ -18,7 +18,7 @@ npm install ts-snippet-utils
 ## 使用
 
 ```ts
-import { sleep, clamp, debounce, throttle, formatBytes, deepClone, uniqBy, chunk, groupBy, omit, pick, camelCase, kebabCase, isPlainObject } from 'ts-snippet-utils'
+import { sleep, clamp, debounce, throttle, formatBytes, deepClone, uniqBy, chunk, groupBy, omit, pick, camelCase, kebabCase, isPlainObject, round } from 'ts-snippet-utils'
 
 // 延迟 300ms
 await sleep(300)
@@ -62,6 +62,9 @@ kebabCase('fooBarBaz') // => 'foo-bar-baz'
 
 // 判断是否为纯对象
 isPlainObject({ a: 1 }) // => true
+
+// 四舍五入到指定小数位
+round(3.14159, 2) // => 3.14
 ```
 
 ## API
@@ -82,6 +85,7 @@ isPlainObject({ a: 1 }) // => true
 | `camelCase(input)` | 将字符串转换为 camelCase 驼峰命名 |
 | `kebabCase(input)` | 将字符串转换为 kebab-case 短横线命名 |
 | `isPlainObject(value)` | 判断值是否为纯普通对象（排除数组、内置类型等） |
+| `round(value, precision?)` | 四舍五入到指定小数位数，规避浮点误差 |
 
 ## 本地开发
 
