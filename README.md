@@ -18,7 +18,7 @@ npm install ts-snippet-utils
 ## 使用
 
 ```ts
-import { sleep, clamp, debounce, throttle, formatBytes, deepClone, uniqBy, chunk, groupBy, omit, pick, camelCase, kebabCase, isPlainObject, round } from 'ts-snippet-utils'
+import { sleep, clamp, debounce, throttle, formatBytes, deepClone, uniqBy, chunk, groupBy, omit, pick, camelCase, kebabCase, isPlainObject, round, sum } from 'ts-snippet-utils'
 
 // 延迟 300ms
 await sleep(300)
@@ -65,6 +65,9 @@ isPlainObject({ a: 1 }) // => true
 
 // 四舍五入到指定小数位
 round(3.14159, 2) // => 3.14
+
+// 数组求和
+sum([1, 2, 3]) // => 6
 ```
 
 ## API
@@ -86,6 +89,7 @@ round(3.14159, 2) // => 3.14
 | `kebabCase(input)` | 将字符串转换为 kebab-case 短横线命名 |
 | `isPlainObject(value)` | 判断值是否为纯普通对象（排除数组、内置类型等） |
 | `round(value, precision?)` | 四舍五入到指定小数位数，规避浮点误差 |
+| `sum(items, valueOf?)` | 计算数组元素总和，可按取值函数对对象字段求和 |
 
 ## 本地开发
 
