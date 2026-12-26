@@ -18,7 +18,7 @@ npm install ts-snippet-utils
 ## 使用
 
 ```ts
-import { sleep, clamp, debounce, throttle, formatBytes, deepClone, uniqBy, chunk, groupBy, omit, pick, camelCase, kebabCase, isPlainObject, round, sum, escapeRegExp } from 'ts-snippet-utils'
+import { sleep, clamp, debounce, throttle, formatBytes, deepClone, uniqBy, chunk, groupBy, omit, pick, camelCase, kebabCase, isPlainObject, round, sum, escapeRegExp, padStart } from 'ts-snippet-utils'
 
 // 延迟 300ms
 await sleep(300)
@@ -71,6 +71,9 @@ sum([1, 2, 3]) // => 6
 
 // 转义正则特殊字符
 escapeRegExp('hello.world') // => 'hello\.world'
+
+// 左侧补零 / 补齐长度
+padStart(7, 3, '0') // => '007'
 ```
 
 ## API
@@ -94,6 +97,7 @@ escapeRegExp('hello.world') // => 'hello\.world'
 | `round(value, precision?)` | 四舍五入到指定小数位数，规避浮点误差 |
 | `sum(items, valueOf?)` | 计算数组元素总和，可按取值函数对对象字段求和 |
 | `escapeRegExp(input)` | 转义字符串中的正则特殊字符，使其可作为字面量用于 `RegExp` |
+| `padStart(value, targetLength, padString?)` | 在字符串左侧填充字符至目标长度，支持直接传入数字 |
 
 ## 本地开发
 
